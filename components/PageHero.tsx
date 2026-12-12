@@ -31,7 +31,6 @@ export default function PageHero({
 }) {
   return (
     <section data-theme="black" className="page-hero-card isolate">
-      <div className="aurora" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1320px]">
         {breadcrumbs}
@@ -95,24 +94,6 @@ export default function PageHero({
             {children}
           </motion.div>
         )}
-      </div>
-      {/* Corner ornament, wide screens only. */}
-      <div
-        className="pointer-events-none absolute right-0 top-[120px] -z-10 hidden h-[220px] w-[200px] lg:block"
-        aria-hidden="true"
-      >
-        <span
-          className="shape-tile decor-float right-0 top-0 h-[88px] w-[152px]"
-          style={{ borderRadius: "999px 0 0 999px" }}
-        />
-        <span
-          className="shape-tile right-0 top-[100px] h-[72px] w-[72px]"
-          style={{ background: "#2c2c2c", borderRadius: "16px 0 0 44px" }}
-        />
-        <span
-          className="shape-tile right-[84px] top-[100px] h-[72px] w-[72px]"
-          style={{ background: "#405bff", borderRadius: "16px 16px 16px 44px" }}
-        />
       </div>
     </section>
   );

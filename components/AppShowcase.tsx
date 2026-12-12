@@ -44,7 +44,7 @@ export default function AppShowcase() {
           </ul>
 
           <p className="caption-5 mt-8 text-ink-faint">
-            Screen captured from the live PocketPair app.
+            Screen captured from the live Recross app.
           </p>
         </Reveal>
 
@@ -53,7 +53,7 @@ export default function AppShowcase() {
             <div className="overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
             <Image
               src="/pocketpair-scanner.png"
-              alt="The PocketPair scanner screen: auto detecting a pass and badge, with the QR viewfinder active and the Instant Dual Scanner card below it"
+              alt="The Recross scanner screen: auto detecting a pass and badge, with the QR viewfinder active and the Instant Dual Scanner card below it"
               width={816}
               height={1560}
               sizes="300px"

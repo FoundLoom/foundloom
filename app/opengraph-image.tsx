@@ -67,7 +67,7 @@ export default function OpengraphImage() {
               color: "#d1d6d9",
             }}
           >
-            PocketPair · Event networking
+            Recross · Event networking
           </div>
           <div
             style={{

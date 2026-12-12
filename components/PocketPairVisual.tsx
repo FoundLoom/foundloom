@@ -17,7 +17,7 @@ const SCREENSHOT: string | null = "/pocketpair-app.png";
 const SCREENSHOT_WIDTH = 2082;
 const SCREENSHOT_HEIGHT = 1032;
 const SCREENSHOT_ALT =
-  "Three PocketPair app screens: the home view with a personal networking QR code, My Connections listing saved contacts with the event each came from, and Pockets, where people are grouped by where you met them";
+  "Three Recross app screens: the home view with a personal networking QR code, My Connections listing saved contacts with the event each came from, and Pockets, where people are grouped by where you met them";
 
 /** The full-width PocketPair UI, for the product page hero. */
 export default function PocketPairVisual() {
@@ -44,7 +44,7 @@ export default function PocketPairVisual() {
       transition={{ duration: 0.7, ease: EASE_BASE, delay: 0.4 }}
       className="relative"
       role="img"
-      aria-label="The PocketPair app: an event folder for the Bengaluru Tech Summit holding the people met there, with a scan confirmation alongside it."
+      aria-label="The Recross app: an event folder for the Bengaluru Tech Summit holding the people met there, with a scan confirmation alongside it."
     >
       {/* 16px outer radius with 8px padding gives inner panels 8px. */}
       <div className="card-flat border border-line bg-surface-sunken p-2">
@@ -55,7 +55,7 @@ export default function PocketPairVisual() {
               <span className="block h-2 w-2 rounded-full bg-line-strong" />
               <span className="block h-2 w-2 rounded-full bg-line-strong" />
             </div>
-            <p className="caption-4 ml-2 text-ink-faint">PocketPair</p>
+            <p className="caption-4 ml-2 text-ink-faint">Recross</p>
           </div>
 
           <div className="grid gap-4 p-4 sm:grid-cols-[1fr_1.2fr]">

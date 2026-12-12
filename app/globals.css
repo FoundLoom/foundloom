@@ -528,20 +528,19 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -0.04em;
 }
 
-/* The four facts, ruled off along the bottom edge of the hero. */
+/* Product summary bar, ruled off along the bottom edge of the hero. */
 .hero-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   max-width: 1560px;
   margin: 0 auto;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
-.hero-facts > div { padding: 16px 16px 18px 0; }
-.hero-facts > div:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.14); }
-.hero-facts > div:nth-child(even) { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.hero-facts > div { padding: 16px 0 18px; }
+.hero-facts > div + div { border-top: 1px solid rgba(255, 255, 255, 0.14); }
 @media (min-width: 768px) {
-  .hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-facts > div { padding: 20px 24px 24px; border-top: 0 !important; border-left: 1px solid rgba(255, 255, 255, 0.14); }
   .hero-facts > div:first-child { padding-left: 0; border-left: 0; }
 }
@@ -645,41 +644,6 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
       linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 78%, #000 100%);
   }
 }
-
-/* Aurora: two soft lights drifting behind a dark section. Transform only. */
-.aurora {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  width: 46%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.22;
-  will-change: transform;
-}
-.aurora::before {
-  left: 4%;
-  top: -18%;
-  background: #ddff46;
-  animation: aurora-a 22s ease-in-out infinite alternate;
-}
-.aurora::after {
-  right: 2%;
-  bottom: -30%;
-  background: #405bff;
-  opacity: 0.3;
-  animation: aurora-b 26s ease-in-out infinite alternate;
-}
-@keyframes aurora-a { to { transform: translate3d(38%, 22%, 0) scale(1.15); } }
-@keyframes aurora-b { to { transform: translate3d(-34%, -26%, 0) scale(0.9); } }
 
 /* Reading progress along the top edge. */
 .scroll-progress {
