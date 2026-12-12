@@ -13,7 +13,6 @@ export default function FinalCta() {
       className="isolate"
       aria-labelledby="final-cta-heading"
     >
-      <div className="aurora" aria-hidden="true" />
       <div className="mx-auto max-w-[1320px]">
         <Reveal className="text-center">
           <h2 id="final-cta-heading" className="heading-3">
@@ -37,7 +36,7 @@ export default function FinalCta() {
                       href={routes.pocketpair}
                       className="button-md group inline-flex items-center btn btn-lime"
                     >
-                      Explore PocketPair
+                      Explore Recross
                       <ArrowRight
                         size={16}
                         weight="bold"

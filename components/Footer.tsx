@@ -1,7 +1,6 @@
 import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { footer } from "@/lib/content";
-import MotionToggle from "./MotionToggle";
 
 /**
  * Site footer. A dark slab in the same tone as the site's dark cards, closing
@@ -60,7 +59,6 @@ export default function Footer() {
             © {year} FoundLoom. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <MotionToggle />
             <a href="#main" className="footer-top body-6">
               Back to top
               <ArrowUp size={14} weight="bold" aria-hidden="true" />

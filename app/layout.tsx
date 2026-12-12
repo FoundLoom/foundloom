@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   category: "technology",
   keywords: [
     "FoundLoom",
-    "PocketPair",
+    "Recross",
     "AI Inventory",
     "QR code networking app",
     "event networking app",

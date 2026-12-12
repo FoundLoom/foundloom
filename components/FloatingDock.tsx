@@ -63,7 +63,7 @@ export default function FloatingDock() {
         <span>Products</span>
       </Link>
       <Link href={pocketpairWaitlistUrl} className="dock-primary">
-        <span>Join PocketPair</span>
+        <span>Join Recross</span>
         <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
       </Link>
       <Link href="/contact" className="dock-quiet dock-contact">
