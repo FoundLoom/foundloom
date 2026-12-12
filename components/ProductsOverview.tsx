@@ -146,14 +146,6 @@ export default function ProductsOverview() {
             );
           })}
         </ul>
-
-        {/* Route to the catalogue page, where the two sit side by side. */}
-        <Reveal className="mt-8 flex justify-center">
-          <Link href={productsOverview.seeAll.href} className="btn btn-outline">
-            {productsOverview.seeAll.label}
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );

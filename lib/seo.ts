@@ -44,17 +44,17 @@ export const pageSeo: Record<
   home: {
     title: "FoundLoom | Event Networking App and AI Model Directory",
     description:
-      "FoundLoom builds two web tools: PocketPair, which saves the people you meet at events with the event attached, and AI Inventory, for comparing AI models.",
+      "FoundLoom builds two web tools: Recross, which saves the people you meet at events with the event attached, and AI Inventory, for comparing AI models.",
     path: routes.home,
   },
   products: {
-    title: "FoundLoom Products: PocketPair and AI Inventory Compared",
+    title: "FoundLoom Products: Recross and AI Inventory Compared",
     description:
-      "Compare FoundLoom's two products. PocketPair saves event contacts with one QR scan. AI Inventory helps you discover and compare AI models and LLMs.",
+      "Compare FoundLoom's two products. Recross saves event contacts with one QR scan. AI Inventory helps you discover and compare AI models and LLMs.",
     path: routes.products,
   },
   pocketpair: {
-    title: "PocketPair: Event Networking App That Knows Where You Met",
+    title: "Recross: Event Networking App That Knows Where You Met",
     description:
       "A QR networking app for conferences and meetups. One scan saves each contact in that event's folder, so you know where you met. Join the waitlist.",
     path: routes.pocketpair,
@@ -68,13 +68,13 @@ export const pageSeo: Record<
   about: {
     title: "About FoundLoom: Small, Focused Web Tools",
     description:
-      "FoundLoom builds focused web tools instead of one product that does everything: PocketPair for event networking and AI Inventory for comparing AI models.",
+      "FoundLoom builds focused web tools instead of one product that does everything: Recross for event networking and AI Inventory for comparing AI models.",
     path: routes.about,
   },
   contact: {
-    title: "Contact FoundLoom: PocketPair, AI Inventory and Press",
+    title: "Contact FoundLoom: Recross, AI Inventory and Press",
     description:
-      "Contact FoundLoom about the PocketPair waitlist, AI Inventory access, press or partnerships. Send a message through the form on this page.",
+      "Contact FoundLoom about the Recross waitlist, AI Inventory access, press or partnerships. Send a message through the form on this page.",
     path: routes.contact,
   },
 };
@@ -100,7 +100,7 @@ export function metadataFor(key: PageKey): Metadata {
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "FoundLoom: PocketPair for event networking and AI Inventory for comparing AI models",
+          alt: "FoundLoom: Recross for event networking and AI Inventory for comparing AI models",
         },
       ],
     },

@@ -21,7 +21,7 @@ export const site = {
   url: "https://foundloom.com",
   title: "FoundLoom | Event Networking App and AI Model Directory",
   description:
-    "FoundLoom builds two web tools: PocketPair, which saves the people you meet at events with the event attached, and AI Inventory, for comparing AI models.",
+    "FoundLoom builds two web tools: Recross, which saves the people you meet at events with the event attached, and AI Inventory, for comparing AI models.",
 } as const;
 
 /* ========================================================================
@@ -34,7 +34,7 @@ export const pocketpairWaitlistUrl = "https://foundloom.framer.ai/";
 export const routes = {
   home: "/",
   products: "/products",
-  pocketpair: "/pocketpair",
+  pocketpair: "/recross",
   aiInventory: "/ai-inventory",
   about: "/about",
   contact: "/contact",
@@ -89,7 +89,7 @@ export const contact = {
     email: "Email address",
     subject: "What is this about?",
     subjects: [
-      "PocketPair",
+      "Recross",
       "AI Inventory",
       "Press or partnerships",
       "Something else",
@@ -111,7 +111,7 @@ export const hero = {
    * status instead, which is true and equally time-sensitive.
    */
   kicker: {
-    text: "PocketPair waitlist is now open",
+    text: "Recross waitlist is now open",
     action: "Join us",
     href: routes.pocketpair,
   },
@@ -121,10 +121,10 @@ export const hero = {
   /** One sentence under the headline. The headline is the brand line; this
    *  is where a visitor, and a search engine, learns what FoundLoom makes. */
   subheading:
-    "Two focused web tools from FoundLoom: PocketPair, an event networking app that remembers where you met people, and AI Inventory, a directory for comparing AI models.",
+    "Two focused web tools from FoundLoom: Recross, an event networking app that remembers where you met people, and AI Inventory, a directory for comparing AI models.",
   /* One filled CTA and one outlined. Different destinations for different
      people, so they never compete for the same conversion. */
-  primaryCta: { label: "Join the waitlist", href: pocketpairWaitlistUrl },
+  primaryCta: { label: "Explore Recross", href: routes.pocketpair },
   secondaryCta: { label: "Explore AI Inventory", href: routes.aiInventory },
   /**
    * The bar across the bottom of the hero. The reference fills this with
@@ -137,10 +137,14 @@ export const hero = {
    * nothing in this bar counts anything.
    */
   facts: [
-    { value: "Two", label: "Products, built in house" },
-    { value: "One scan", label: "Saves a connection" },
-    { value: "One folder", label: "For every event" },
-    { value: "Weekly", label: "AI Inventory newsletter" },
+    {
+      label: "Recross · Waitlist open",
+      value: "Save people you meet, filed by event",
+    },
+    {
+      label: "AI Inventory · Available now",
+      value: "Compare AI models, news & weekly email",
+    },
   ],
 } as const;
 
@@ -150,11 +154,11 @@ export const hero = {
 
 export const productsOverview = {
   eyebrow: "Our products",
-  heading: "Built by us. Built to be used every day.",
-  body: "Two tools, each doing one job properly. Pick the one you need, or use both.",
+  heading: "Focused tools for events and AI.",
+  body: "Recross keeps event contacts organised by where you met. AI Inventory helps you compare AI models in one place.",
   cards: [
     {
-      name: "PocketPair",
+      name: "Recross",
       category: "Event networking",
       status: "Waitlist now open",
       live: false,
@@ -189,17 +193,17 @@ export const productsOverview = {
 
 export const productsPage = {
   eyebrow: "Our products",
-  headingLineOne: "PocketPair and AI Inventory,",
+  headingLineOne: "Recross and AI Inventory,",
   headingLineTwo: "side by side.",
   body: "FoundLoom builds focused web tools rather than one product that tries to do everything. Here is everything we have shipped and everything we are opening next, with enough detail to tell which one you need.",
   items: [
     {
-      name: "PocketPair",
+      name: "Recross",
       category: "Event networking",
       status: "Waitlist now open",
       live: false,
       href: routes.pocketpair,
-      cta: "Explore PocketPair",
+      cta: "Explore Recross",
       summary:
         "A QR scan networking tool for conferences, meetups and campus events. Scan someone's code when you meet them and the connection is saved with the event attached, in that event's own folder.",
       features: [
@@ -252,7 +256,7 @@ export const productsPage = {
     eyebrow: "Side by side",
     heading: "Which one you need",
     body: "The two products share nothing but the company that builds them. This is the short version of the difference.",
-    columns: ["PocketPair", "AI Inventory"],
+    columns: ["Recross", "AI Inventory"],
     rows: [
       {
         label: "What it does",
@@ -308,7 +312,7 @@ export const about = {
     {
       icon: "Compass",
       title: "Built in the open",
-      body: "Products ship when they work. PocketPair runs a waitlist so the first group shapes it.",
+      body: "Products ship when they work. Recross runs a waitlist so the first group shapes it.",
     },
   ],
   /**
@@ -322,7 +326,7 @@ export const about = {
     body: "Two products, at two different stages. This is the honest status of both, and it is the same status we would give you in an email.",
     items: [
       {
-        name: "PocketPair",
+        name: "Recross",
         state: "Opening to a waitlist",
         body: "The waitlist is open and the first group will shape what ships. Joining costs nothing and gets you one email when it opens.",
         href: pocketpairWaitlistUrl,
@@ -350,7 +354,7 @@ export const contactReasons = {
   items: [
     {
       icon: "QrCode",
-      title: "PocketPair",
+      title: "Recross",
       body: "Waitlist questions, how the event folders work, or anything about scanning and saving connections.",
     },
     {
@@ -361,7 +365,7 @@ export const contactReasons = {
     {
       icon: "Handshake",
       title: "Press and partnerships",
-      body: "Writing about either product, running an event you think PocketPair belongs at, or working together.",
+      body: "Writing about either product, running an event you think Recross belongs at, or working together.",
     },
     {
       icon: "PaperPlaneTilt",
@@ -377,19 +381,19 @@ export const contactReasons = {
 
 export const pocketpair = {
   eyebrow: "Event networking",
-  name: "PocketPair",
+  name: "Recross",
   status: "Waitlist now open",
   heading: "The people you meet should not disappear.",
-  body: "PocketPair is an event networking app for conferences, meetups and campus events. One QR scan saves who you met and where, and keeps every contact in that event's folder until you want to reconnect.",
-  waitlistReassurance: "No spam. One email when PocketPair opens.",
+  body: "Recross is an event networking app for conferences, meetups and campus events. One QR scan saves who you met and where, and keeps every contact in that event's folder until you want to reconnect.",
+  waitlistReassurance: "No spam. One email when Recross opens.",
 } as const;
 
 export const problem = {
   eyebrow: "The problem",
   heading: "You met forty people. You remember four.",
-  body: "A conference ends and the names blur together. Was the person building the logistics tool at the Bengaluru summit, or the Mumbai meetup? The contact sits in your phone with no event, no context, and no reason to open it again. PocketPair attaches the where at the moment you scan, so the context is never something you have to remember.",
+  body: "A conference ends and the names blur together. Was the person building the logistics tool at the Bengaluru summit, or the Mumbai meetup? The contact sits in your phone with no event, no context, and no reason to open it again. Recross attaches the where at the moment you scan, so the context is never something you have to remember.",
   before: {
-    title: "Without PocketPair",
+    title: "Without Recross",
     items: [
       "A camera roll of business cards you never typed up",
       "Contacts saved as a first name and nothing else",
@@ -398,7 +402,7 @@ export const problem = {
     ],
   },
   after: {
-    title: "With PocketPair",
+    title: "With Recross",
     items: [
       "One scan, saved before either of you leaves the room",
       "The event attached automatically, every time",
@@ -409,10 +413,10 @@ export const problem = {
 } as const;
 
 export const benefits = {
-  eyebrow: "What PocketPair does",
+  eyebrow: "What Recross does",
   heading: "Built for the way you actually meet people",
   subheading:
-    "Four things PocketPair does from the first scan onward, written for conferences, meetups and campus events.",
+    "Four things Recross does from the first scan onward, written for conferences, meetups and campus events.",
   items: [
     {
       icon: "QrCode",
@@ -438,14 +442,14 @@ export const benefits = {
 } as const;
 
 export const howItWorks = {
-  eyebrow: "How PocketPair works",
+  eyebrow: "How Recross works",
   heading: "Three steps, and the first one takes seconds",
   steps: [
     {
       index: "01",
       icon: "QrCode",
       title: "Scan",
-      body: "Open PocketPair and scan their QR code. That is the whole interaction, done while you are still talking.",
+      body: "Open Recross and scan their QR code. That is the whole interaction, done while you are still talking.",
     },
     {
       index: "02",
@@ -506,7 +510,7 @@ export const folders = {
 } as const;
 
 export const pocketpairCta = {
-  heading: "Join the PocketPair waitlist",
+  heading: "Join the Recross waitlist",
   body: "Be in the first group to use it. One email when it opens, nothing else.",
   cta: "Join the waitlist",
 } as const;
@@ -598,13 +602,13 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
   heading: "Questions about both products",
   groups: [
     {
-      title: "PocketPair",
+      title: "Recross",
       items: [
         {
-          q: "What is PocketPair?",
+          q: "What is Recross?",
           a: [
             {
-              text: "PocketPair is a QR scan networking tool from FoundLoom. When you meet someone at an event, you scan their QR code and the connection is saved to your network with that event attached, so you always know where the two of you met.",
+              text: "Recross is a QR scan networking tool from FoundLoom. When you meet someone at an event, you scan their QR code and the connection is saved to your network with that event attached, so you always know where the two of you met.",
             },
           ],
         },
@@ -620,7 +624,7 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           q: "Where are my connections saved?",
           a: [
             {
-              text: "Your connections are kept in your PocketPair network, organised into one folder per event. Specifics on storage, data handling and privacy: ",
+              text: "Your connections are kept in your Recross network, organised into one folder per event. Specifics on storage, data handling and privacy: ",
             },
             { text: "{{storage_and_privacy}}", placeholder: true },
           ],
@@ -653,12 +657,12 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           q: "Who can I connect with at an event?",
           a: [
             {
-              text: "Anyone else at the event using PocketPair. A quick hello is enough. The point is to save brief conversations while you are both still in the room, not only the long ones.",
+              text: "Anyone else at the event using Recross. A quick hello is enough. The point is to save brief conversations while you are both still in the room, not only the long ones.",
             },
           ],
         },
         {
-          q: "What kinds of events is PocketPair for?",
+          q: "What kinds of events is Recross for?",
           a: [
             {
               text: "Anywhere you meet a lot of people in a short time: conferences, tech summits, community meetups and campus events. Each one becomes its own folder, so the contacts from one event never blur into the next.",
@@ -666,22 +670,22 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           ],
         },
         {
-          q: "Is PocketPair a digital business card app?",
+          q: "Is Recross a digital business card app?",
           a: [
             {
-              text: "It starts the same way, with a QR scan, but the focus is different. A digital business card is about handing over your details. PocketPair is about what you keep afterwards: every contact is saved with the event attached and filed in that event's folder, so you can still place the person months later.",
+              text: "It starts the same way, with a QR scan, but the focus is different. A digital business card is about handing over your details. Recross is about what you keep afterwards: every contact is saved with the event attached and filed in that event's folder, so you can still place the person months later.",
             },
           ],
         },
         {
-          q: "When does PocketPair launch, and will it cost anything?",
+          q: "When does Recross launch, and will it cost anything?",
           a: [
             { text: "Launch timing: " },
             { text: "{{launch_date}}", placeholder: true },
             { text: " Pricing: " },
             { text: "{{pricing}}", placeholder: true },
             {
-              text: " Joining the waitlist is free and gets you one email when PocketPair opens.",
+              text: " Joining the waitlist is free and gets you one email when Recross opens.",
             },
           ],
         },
@@ -714,7 +718,7 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           ],
         },
         {
-          q: "Is AI Inventory related to PocketPair?",
+          q: "Is AI Inventory related to Recross?",
           a: [
             {
               text: "Only in that FoundLoom builds both. They are separate products with separate accounts and separate purposes. Using one does not require the other.",
@@ -730,7 +734,7 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           q: "What does FoundLoom make?",
           a: [
             {
-              text: "Two web tools. PocketPair is an event networking app: scan a QR code when you meet someone and the contact is saved with the event attached. AI Inventory is a web app for discovering and comparing AI models and large language models. They are separate products with separate accounts.",
+              text: "Two web tools. Recross is an event networking app: scan a QR code when you meet someone and the contact is saved with the event attached. AI Inventory is a web app for discovering and comparing AI models and large language models. They are separate products with separate accounts.",
             },
           ],
         },
@@ -759,10 +763,10 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
 
 export const finalCta = {
   heading: "Two products, pick the one you need",
-  body: "PocketPair opens to its waitlist first. AI Inventory is available now. Not sure which, or here about something else? Get in touch.",
+  body: "Recross opens to its waitlist first. AI Inventory is available now. Not sure which, or here about something else? Get in touch.",
   cards: [
     {
-      name: "PocketPair",
+      name: "Recross",
       body: "Save the people you meet at events, filed under the event where you met them.",
       kind: "waitlist" as const,
     },
@@ -785,9 +789,8 @@ export const footer = {
     {
       title: "Products",
       links: [
-        { label: "PocketPair", href: routes.pocketpair },
+        { label: "Recross", href: routes.pocketpair },
         { label: "AI Inventory", href: routes.aiInventory },
-        { label: "Compare both", href: routes.products },
       ],
     },
     {

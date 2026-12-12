@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, QrCode, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { hero } from "@/lib/content";
 import { EASE_BASE } from "@/lib/motion";
 import HeroNetwork from "./HeroNetwork";
@@ -30,29 +30,7 @@ export default function Hero() {
 
       <div className="hero-main">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_BASE }}
-          >
-            <Link
-              href={hero.kicker.href}
-              className="topic-pill inline-flex items-center gap-2"
-            >
-              <span className="flex -space-x-1.5" aria-hidden="true">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lime text-[#191919]">
-                  <QrCode size={13} weight="bold" />
-                </span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f8f8f8] text-[#191919]">
-                  <Sparkle size={13} weight="fill" />
-                </span>
-              </span>
-              <span className="caption-4">{hero.kicker.text}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          </motion.div>
-
-          <h1 id="hero-heading" className="hero-title mt-7 text-ink">
+          <h1 id="hero-heading" className="hero-title text-ink">
             <SplitText
               text={hero.headingLineOne}
               delay={0.05}
