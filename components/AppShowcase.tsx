@@ -3,10 +3,9 @@ import { Check } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "./Reveal";
 
 /**
- * Second real screenshot, captured from the live PocketPair page and cropped
- * tight to the scanner screen. Two columns rather than full bleed, because
- * the source artwork carries its own warm backdrop and a full width crop
- * would read as a stray pink band against this palette.
+ * Two Recross store panels from public/recross, set side by side and
+ * staggered. Each already carries its own backdrop and phone frame, so it is
+ * shown bare, with only rounded corners and a shadow, and no extra card.
  */
 const POINTS = [
   "Reads a QR code, an attendee badge or an event check in banner",
@@ -44,21 +43,34 @@ export default function AppShowcase() {
           </ul>
 
           <p className="caption-5 mt-8 text-ink-faint">
-            Screen captured from the live Recross app.
+            Screens from the Recross app.
           </p>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="device-glow decor-float mx-auto w-full max-w-[300px]">
-            <div className="overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-            <Image
-              src="/pocketpair-scanner.png"
-              alt="The Recross scanner screen: auto detecting a pass and badge, with the QR viewfinder active and the Instant Dual Scanner card below it"
-              width={816}
-              height={1560}
-              sizes="300px"
-              className="w-full rounded-lg"
-            />
+          <div className="device-glow mx-auto grid w-full max-w-[520px] grid-cols-2 gap-4">
+            <div className="decor-float overflow-hidden rounded-[20px] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+              <Image
+                src="/recross/recross-scan-connect.png"
+                alt="Recross home screen under the headline Scan and Connect: a greeting, the week's calendar, Find Nearby Radar and your networking QR code"
+                width={1620}
+                height={2880}
+                sizes="(max-width: 768px) 45vw, 250px"
+                className="block w-full"
+              />
+            </div>
+            <div
+              className="decor-float mt-12 overflow-hidden rounded-[20px] shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+              style={{ animationDelay: "-3s" }}
+            >
+              <Image
+                src="/recross/recross-pockets.png"
+                alt="Recross Pockets: everyone you meet, organised by café and event, with a Third Wave Café Meetup pocket holding eight contacts"
+                width={1620}
+                height={2880}
+                sizes="(max-width: 768px) 45vw, 250px"
+                className="block w-full"
+              />
             </div>
           </div>
         </Reveal>
