@@ -97,10 +97,10 @@ export default function ProductsOverview() {
                       aria-hidden="true"
                     >
                       <Image
-                        src="/pocketpair-app.png"
+                        src="/recross/recross-header.png"
                         alt=""
-                        width={2082}
-                        height={1032}
+                        width={1600}
+                        height={400}
                         sizes="(max-width: 1024px) 56vw, 400px"
                         className="rounded-tl-[28px] border border-[#191919] bg-white shadow-[0_24px_60px_rgba(25,25,25,0.28)]"
                       />

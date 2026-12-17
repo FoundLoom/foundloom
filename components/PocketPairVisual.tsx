@@ -6,31 +6,30 @@ import { FolderSimple, QrCode, UserPlus } from "@phosphor-icons/react";
 import { EASE_BASE } from "@/lib/motion";
 
 /* ---------------------------------------------------------------------------
- * REAL PRODUCT SCREENSHOT
+ * REAL PRODUCT ARTWORK
  *
- * Captured from the live PocketPair page at foundloom.framer.ai and cropped
- * to the three app screens. To swap it, drop a new file in /public and change
- * the path, the dimensions and the alt text below. Setting SCREENSHOT to null
- * falls back to the coded mock further down, which is kept for that reason.
+ * The four Recross feature panels from public/recross. To swap it, drop a new
+ * file in public/recross and change the path, the dimensions and the alt text
+ * below. Setting SCREENSHOT to null falls back to the coded mock further down.
  * ------------------------------------------------------------------------- */
-const SCREENSHOT: string | null = "/pocketpair-app.png";
-const SCREENSHOT_WIDTH = 2082;
-const SCREENSHOT_HEIGHT = 1032;
+const SCREENSHOT: string | null = "/recross/recross-features.png";
+const SCREENSHOT_WIDTH = 1024;
+const SCREENSHOT_HEIGHT = 500;
 const SCREENSHOT_ALT =
-  "Three Recross app screens: the home view with a personal networking QR code, My Connections listing saved contacts with the event each came from, and Pockets, where people are grouped by where you met them";
+  "Four Recross feature panels: meet someone and scan once to stay connected, your card is one QR away, scan QR codes and business cards, and private by design with you in control of your network";
 
 /** The full-width PocketPair UI, for the product page hero. */
 export default function PocketPairVisual() {
   if (SCREENSHOT) {
     return (
-      <div className="overflow-hidden card-flat border border-line bg-card p-2">
+      <div className="mx-auto max-w-[1100px] overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
         <Image
           src={SCREENSHOT}
           alt={SCREENSHOT_ALT}
           width={SCREENSHOT_WIDTH}
           height={SCREENSHOT_HEIGHT}
           priority
-          sizes="(max-width: 1024px) 100vw, 1024px"
+          sizes="(max-width: 1100px) 100vw, 1100px"
           className="w-full rounded-lg"
         />
       </div>

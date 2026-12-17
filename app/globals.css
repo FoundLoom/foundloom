@@ -45,7 +45,6 @@
   --gray-01: #f8f8f8;
   --sec-bg: transparent;
   --field-ring: rgba(221, 255, 70, 0.4);
-  --glow: rgba(221, 255, 70, 0.09);
   /* Entrances and morphs. */
   --ease-entry: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
@@ -169,7 +168,6 @@ p, li { text-wrap: pretty; }
   --color-line-strong: #414042;
   --color-danger: #ee6c6c;
   --field-ring: rgba(221, 255, 70, 0.4);
-  --glow: rgba(221, 255, 70, 0.09);
   --sec-bg: #101010;
   color-scheme: dark;
 }
@@ -193,7 +191,6 @@ p, li { text-wrap: pretty; }
   --color-line-strong: #191919;
   --color-danger: #c53232;
   --field-ring: #ddff46;
-  --glow: rgba(221, 255, 70, 0.55);
   --sec-bg: #f8f8f8;
   color-scheme: light;
 }
@@ -212,7 +209,6 @@ p, li { text-wrap: pretty; }
   --color-line-strong: #191919;
   --color-danger: #a62446;
   --field-ring: rgba(25, 25, 25, 0.3);
-  --glow: rgba(255, 255, 255, 0.5);
   --sec-bg: #ddff46;
   color-scheme: light;
 }
@@ -375,14 +371,6 @@ p, li { text-wrap: pretty; }
 .card:hover,
 details.card[open] { border-radius: 24px; }
 
-/* Pointer glow. SiteEffects writes the cursor position into --mx / --my. */
-.card:hover {
-  background-image: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    var(--glow),
-    transparent 70%
-  );
-}
 
 .card-flat { border-radius: 16px; }
 
@@ -490,9 +478,9 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
   font-size: 0.875rem;
   line-height: 1.5;
   padding: 8px 12px;
-  transition: text-shadow 0.3s;
+  transition: opacity 0.3s;
 }
-.nav-cta:hover { text-shadow: 0 0 8px var(--lime); }
+.nav-cta:hover { opacity: 0.8; }
 
 /* ==========================================================================
    Hero
@@ -573,7 +561,7 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
   color: var(--lime);
   transition: background-color 0.3s;
 }
-.topic-pill:hover { background-color: rgba(221, 255, 70, 0.1); }
+.topic-pill:hover { background-color: rgba(255, 255, 255, 0.08); }
 
 /* Floating widgets: slide in from the right one after another, then drift. */
 .widget {
@@ -594,11 +582,6 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
 }
 .widget:hover {
   box-shadow: inset 0 0 0 1px #2e2e2e;
-  background-image: radial-gradient(
-    200px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(221, 255, 70, 0.12),
-    transparent 70%
-  );
 }
 
 @keyframes widget-fade-slide-in {
@@ -794,7 +777,7 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
   transition: color 0.2s, text-decoration-color 0.2s;
 }
 .footer-link:hover,
-.footer-link:focus-visible { color: var(--color-accent); text-decoration-color: currentColor; }
+.footer-link:focus-visible { color: var(--color-ink); text-decoration-color: currentColor; }
 
 /* Sized to match MotionToggle beside it, so the two controls line up. */
 .footer-top {
@@ -806,7 +789,7 @@ main button, main a { -webkit-tap-highlight-color: transparent; }
   color: var(--color-ink-soft);
   transition: background-color 0.2s, color 0.2s;
 }
-.footer-top:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--color-accent); }
+.footer-top:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--color-ink); }
 .footer-top:focus-visible { background-color: rgba(255, 255, 255, 0.1); }
 
 /* ==========================================================================
