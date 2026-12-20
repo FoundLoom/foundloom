@@ -493,6 +493,7 @@ export const folders = {
       contacts: [
         { name: "Anna Varghese", role: "PM, payments" },
         { name: "Imran Qureshi", role: "Growth, D2C brand" },
+        { name: "Kavya Iyer", role: "Product designer, SaaS" },
       ],
     },
     {
@@ -504,6 +505,7 @@ export const folders = {
       contacts: [
         { name: "Priya Nair", role: "Final year, CS" },
         { name: "Murthy Krishnan", role: "Robotics club lead" },
+        { name: "Arjun Rao", role: "Third year, design" },
       ],
     },
   ],
@@ -624,9 +626,8 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
           q: "Where are my connections saved?",
           a: [
             {
-              text: "Your connections are kept in your Recross network, organised into one folder per event. Specifics on storage, data handling and privacy: ",
+              text: "Your connections are kept in your Recross network, organised into one folder per event. Our Privacy Policy, linked at the foot of this page, explains how FoundLoom handles personal data.",
             },
-            { text: "{{storage_and_privacy}}", placeholder: true },
           ],
         },
         {
@@ -680,12 +681,8 @@ export const faq: { eyebrow: string; heading: string; groups: FaqGroup[] } = {
         {
           q: "When does Recross launch, and will it cost anything?",
           a: [
-            { text: "Launch timing: " },
-            { text: "{{launch_date}}", placeholder: true },
-            { text: " Pricing: " },
-            { text: "{{pricing}}", placeholder: true },
             {
-              text: " Joining the waitlist is free and gets you one email when Recross opens.",
+              text: "We have not announced a launch date or pricing yet. Joining the waitlist is free and gets you one email when Recross opens.",
             },
           ],
         },

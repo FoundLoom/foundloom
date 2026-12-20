@@ -1,6 +1,49 @@
-import { benefits } from "@/lib/content";
+import Image from "next/image";
+import { benefits, folders } from "@/lib/content";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
+
+/** The app's week view and Nearby Radar, cropped from the Scan & Connect poster. */
+function CalendarArt() {
+  return (
+    <Image
+      src="/recross/recross-week.png"
+      alt="The Recross week calendar, with Find Nearby Radar below it to discover past connections in the room"
+      width={800}
+      height={520}
+      sizes="(max-width: 1024px) 90vw, 400px"
+      className="w-full rounded-xl"
+    />
+  );
+}
+
+/** Sample events as bars, sized by the number of people met at each. */
+function NetworkArt() {
+  const most = Math.max(...folders.events.map((event) => event.people));
+  return (
+    <div className="rounded-xl border border-line bg-card p-5" aria-hidden="true">
+      <ul className="flex flex-col gap-4">
+        {folders.events.map((event) => (
+          <li key={event.name}>
+            <p className="caption-5 flex justify-between gap-3 text-ink-soft">
+              <span className="truncate">{event.name}</span>
+              <span className="font-mono text-ink-faint">{event.people}</span>
+            </p>
+            <span className="mt-2 block h-2 rounded-full bg-line">
+              <span
+                className={`block h-2 rounded-full ${
+                  event.accent ? "bg-accent" : "bg-ink-faint"
+                }`}
+                style={{ width: `${(event.people / most) * 100}%` }}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="caption-5 mt-5 text-ink-faint">Sample data</p>
+    </div>
+  );
+}
 
 export default function Benefits() {
   return (
@@ -19,32 +62,41 @@ export default function Benefits() {
           >
             {benefits.heading}
           </h2>
-          <p className="body-3 mx-auto mt-6 max-w-[680px] text-ink-soft">
+          <p className="body-3 mx-auto mt-6 max-w-[560px] text-balance text-ink-soft">
             {benefits.subheading}
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
-          {benefits.items.map((item, i) => (
-            <Reveal
-              as="li"
-              key={item.title}
-              delay={i * 0.06}
-              /* Wide, narrow / narrow, wide: a bento rather than a grid. */
-              className={i % 4 === 0 || i % 4 === 3 ? "md:col-span-2" : undefined}
-            >
-              <article className="group relative h-full min-h-[220px] overflow-hidden card border border-line bg-surface-sunken p-6 hover:-translate-y-1 md:p-8">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-card text-accent">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <h3 className="heading-6 mt-8 text-ink">{item.title}</h3>
-                <p className="body-6 mt-3 max-w-[520px] text-ink-soft">{item.body}</p>
-                <span className="card-watermark text-ink" aria-hidden="true">
-                  <Icon name={item.icon} size={150} />
-                </span>
-              </article>
-            </Reveal>
-          ))}
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {benefits.items.map((item, i) => {
+            /* Wide, narrow / narrow, wide: a bento rather than a grid. The
+               wide cards carry a picture beside the copy. */
+            const wide = i % 4 === 0 || i % 4 === 3;
+            return (
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={i * 0.06}
+                className={wide ? "md:col-span-2" : undefined}
+              >
+                <article
+                  className={`h-full card border border-line bg-surface-sunken p-6 hover:-translate-y-1 md:p-8 ${
+                    wide ? "grid items-center gap-8 md:grid-cols-2" : ""
+                  }`}
+                >
+                  <div className="self-start">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-card text-accent">
+                      <Icon name={item.icon} size={24} />
+                    </span>
+                    <h3 className="heading-6 mt-8 text-ink">{item.title}</h3>
+                    <p className="body-6 mt-3 text-ink-soft">{item.body}</p>
+                  </div>
+                  {i === 0 && <CalendarArt />}
+                  {i === 3 && <NetworkArt />}
+                </article>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

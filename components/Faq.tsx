@@ -48,7 +48,7 @@ export default function Faq({ only }: { only?: string }) {
                       <Plus
                         size={18}
                         weight="bold"
-                        className="mt-0.5 shrink-0 text-ink-faint transition-transform duration-500 ease-base group-open:rotate-45"
+                        className="mt-1 shrink-0 text-ink-faint transition-transform duration-500 ease-base group-open:rotate-45"
                         aria-hidden="true"
                       />
                     </summary>

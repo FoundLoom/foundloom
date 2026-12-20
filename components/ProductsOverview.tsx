@@ -1,6 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRight,
+  Check,
+  FolderSimple,
+  QrCode,
+  Sparkle,
+} from "@phosphor-icons/react/dist/ssr";
 import { aiInventory, productsOverview } from "@/lib/content";
 import Reveal from "./Reveal";
 import Tilt from "./Tilt";
@@ -88,22 +93,75 @@ export default function ProductsOverview() {
                     </span>
                   </span>
 
-                  {/* Product art: the real app on the lime card, a small
-                      animated model list on the dark one. Decorative, so
-                      hidden from assistive technology. */}
+                  {/* Product art: floating event-folder preview on the lime
+                      card, and an animated model list on the dark one.
+                      Decorative, so hidden from assistive technology. */}
                   {lime ? (
                     <span
-                      className="product-art pointer-events-none absolute -bottom-3 -right-3 -z-10 hidden w-[56%] sm:block"
+                      className="product-art pointer-events-none absolute bottom-8 right-8 -z-10 hidden w-[248px] flex-col gap-2 sm:flex"
                       aria-hidden="true"
                     >
-                      <Image
-                        src="/recross/recross-header.png"
-                        alt=""
-                        width={1600}
-                        height={400}
-                        sizes="(max-width: 1024px) 56vw, 400px"
-                        className="rounded-tl-[28px] border border-[#191919] bg-white shadow-[0_24px_60px_rgba(25,25,25,0.28)]"
-                      />
+                      {[
+                        {
+                          title: "Instant QR scan",
+                          sub: "Event attached",
+                          icon: "qr",
+                          highlight: true,
+                        },
+                        {
+                          title: "Tech Summit",
+                          sub: "23 connections",
+                          icon: "folder",
+                          highlight: false,
+                        },
+                        {
+                          title: "Product Meetup",
+                          sub: "11 connections",
+                          icon: "folder",
+                          highlight: false,
+                        },
+                      ].map((item, m) => (
+                        <span
+                          key={item.title}
+                          className={`decor-float flex items-center gap-3 rounded-xl px-3 py-2.5 shadow-[0_14px_32px_rgba(25,25,25,0.16)] ${
+                            item.highlight
+                              ? "bg-[#191919] text-[#f8f8f8]"
+                              : "border border-[#191919]/15 bg-white/95 text-[#191919]"
+                          }`}
+                          style={{
+                            animationDelay: `${m * -2.5}s`,
+                            marginLeft: `${m * 16}px`,
+                          }}
+                        >
+                          <span
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                              item.highlight
+                                ? "bg-lime text-[#191919]"
+                                : "bg-[#191919]/10 text-[#191919]"
+                            }`}
+                          >
+                            {item.icon === "qr" ? (
+                              <QrCode size={15} weight="bold" />
+                            ) : (
+                              <FolderSimple size={15} weight="fill" />
+                            )}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="body-5 block truncate">
+                              {item.title}
+                            </span>
+                            <span
+                              className={`caption-5 block truncate ${
+                                item.highlight
+                                  ? "text-[#a7a9ac]"
+                                  : "text-[#414042]"
+                              }`}
+                            >
+                              {item.sub}
+                            </span>
+                          </span>
+                        </span>
+                      ))}
                     </span>
                   ) : (
                     <span

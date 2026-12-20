@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
-import FloatingDock from "@/components/FloatingDock";
 import Nav from "@/components/Nav";
 import SiteEffects from "@/components/SiteEffects";
 import { site } from "@/lib/content";
@@ -96,7 +95,6 @@ export default function RootLayout({
         </a>
         <SiteEffects />
         <Nav />
-        <FloatingDock />
         {/* Sections are rounded cards laid directly on the dark page. */}
         <main id="main">{children}</main>
         <Footer />
