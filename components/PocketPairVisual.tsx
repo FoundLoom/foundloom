@@ -8,29 +8,32 @@ import { EASE_BASE } from "@/lib/motion";
 /* ---------------------------------------------------------------------------
  * REAL PRODUCT ARTWORK
  *
- * The four Recross feature panels from public/recross. To swap it, drop a new
- * file in public/recross and change the path, the dimensions and the alt text
- * below. Setting SCREENSHOT to null falls back to the coded mock further down.
+ * The Recross app with its cards fanned out behind it, from public/recross.
+ * The file is a tall poster: the frame below crops to the phone and leaves out
+ * the poster's own headline, because the page hero already has one. To swap it,
+ * drop a new file in public/recross, change the path, the dimensions and the
+ * alt text, then check the object-position. Setting SCREENSHOT to null falls
+ * back to the coded mock further down.
  * ------------------------------------------------------------------------- */
-const SCREENSHOT: string | null = "/recross/recross-features.png";
-const SCREENSHOT_WIDTH = 1024;
-const SCREENSHOT_HEIGHT = 500;
+const SCREENSHOT: string | null = "/recross/recross-everyone.png";
+const SCREENSHOT_WIDTH = 1620;
+const SCREENSHOT_HEIGHT = 2880;
 const SCREENSHOT_ALT =
-  "Four Recross feature panels: meet someone and scan once to stay connected, your card is one QR away, scan QR codes and business cards, and private by design with you in control of your network";
+  "The Recross app open on its Instant Scanner, with cards fanned out behind it: a café meetup Pocket with eight contacts, Find Nearby Radar, privacy settings and an incoming scan from Alex";
 
 /** The full-width PocketPair UI, for the product page hero. */
 export default function PocketPairVisual() {
   if (SCREENSHOT) {
     return (
-      <div className="mx-auto max-w-[1100px] overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+      <div className="mx-auto max-w-[720px] overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
         <Image
           src={SCREENSHOT}
           alt={SCREENSHOT_ALT}
           width={SCREENSHOT_WIDTH}
           height={SCREENSHOT_HEIGHT}
           priority
-          sizes="(max-width: 1100px) 100vw, 1100px"
-          className="w-full rounded-lg"
+          sizes="(max-width: 768px) 100vw, 720px"
+          className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_80%] md:aspect-[16/10] md:object-[50%_70%]"
         />
       </div>
     );

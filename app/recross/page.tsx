@@ -5,10 +5,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import EventFolders from "@/components/EventFolders";
 import Faq from "@/components/Faq";
 import HowItWorks from "@/components/HowItWorks";
-import PageHero from "@/components/PageHero";
 import PocketPairCta from "@/components/PocketPairCta";
-import PocketPairVisual from "@/components/PocketPairVisual";
 import Problem from "@/components/Problem";
+import RecrossHero from "@/components/RecrossHero";
 import { pocketpair, routes, site } from "@/lib/content";
 import { breadcrumbSchema, jsonLd, metadataFor } from "@/lib/seo";
 
@@ -42,17 +41,7 @@ export default function RecrossPage() {
         }}
       />
 
-      <PageHero
-        eyebrow={pocketpair.eyebrow}
-        status={pocketpair.status}
-        live={false}
-        headingLineOne="The people you meet"
-        headingLineTwo="should not disappear."
-        body={pocketpair.body}
-        breadcrumbs={<Breadcrumbs trail={trail} />}
-      >
-        <PocketPairVisual />
-      </PageHero>
+      <RecrossHero breadcrumbs={<Breadcrumbs trail={trail} />} />
 
       <Problem />
       <Benefits />

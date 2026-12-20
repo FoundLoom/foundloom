@@ -43,12 +43,12 @@ export default function EventFolders() {
                       }
                       aria-hidden="true"
                     />
-                    <span className="caption-4 font-mono text-ink-faint">
+                    <span className="caption-4 font-mono text-ink-soft">
                       <CountUp value={event.people} /> people
                     </span>
                   </div>
                   <h3 className="title-3 mt-3 text-ink">{event.name}</h3>
-                  <p className="caption-5 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-faint">
+                  <p className="caption-5 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-soft">
                     <span className="inline-flex items-center gap-1">
                       <MapPin size={12} aria-hidden="true" />
                       {event.venue}
@@ -88,7 +88,7 @@ export default function EventFolders() {
                     </li>
                   ))}
                   <li className="rounded-lg bg-card/60 px-3 py-2">
-                    <span className="caption-5 text-ink-faint">
+                    <span className="caption-5 text-ink-soft">
                       and {event.people - event.contacts.length} more from this
                       event
                     </span>
