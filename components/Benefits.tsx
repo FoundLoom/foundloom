@@ -7,12 +7,8 @@ import Tilt from "./Tilt";
 /** The app's week view and Nearby Radar, cropped from the Scan & Connect poster. */
 function CalendarArt() {
   return (
-    <Tilt max={3} className="relative isolate">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-accent/15 opacity-60 blur-2xl transition-opacity duration-500 ease-base group-hover:opacity-100"
-      />
-      <div className="shot shot-stage">
+    <Tilt max={3}>
+      <div className="shot shot-card">
         <Image
           src="/recross/recross-week.png"
           alt="The Recross week calendar, with Find Nearby Radar below it to discover past connections in the room"

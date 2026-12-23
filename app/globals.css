@@ -374,22 +374,28 @@ details.card[open] { border-radius: 24px; }
 
 .card-flat { border-radius: 16px; }
 
-/* Product screenshots. Translucent frosted bezel with hairline edge highlight,
-   soft ambient shadow, and smooth hover zoom across Recross sections. */
+/* Product screenshots. Bezel-free rounded artwork with hairline edge, soft
+   ambient shadow, and smooth hover zoom across Recross sections. */
 .shot {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.04);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 24px 48px -12px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
 }
-.shot-stage {
-  border-radius: 24px;
-  padding: 8px;
+.shot-hero {
+  border-radius: 28px;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.7);
 }
-.shot-stage img {
+.shot-left {
+  border-radius: 40px 16px 20px 20px;
+}
+.shot-right {
+  border-radius: 16px 40px 20px 20px;
+}
+.shot-card {
+  border-radius: 16px 36px 16px 16px;
+}
+.shot-banner {
   border-radius: 16px;
 }
 .shot img {
@@ -400,13 +406,7 @@ details.card[open] { border-radius: 24px; }
 }
 .shot:hover img,
 .group:hover .shot img {
-  transform: scale(1.02);
-}
-.shot-hero {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 28px 72px -16px rgba(221, 255, 70, 0.18),
-    0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  transform: scale(1.025);
 }
 
 /* ==========================================================================

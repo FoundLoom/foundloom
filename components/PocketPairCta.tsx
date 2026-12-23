@@ -19,7 +19,7 @@ export default function PocketPairCta() {
             className="group overflow-hidden rounded-3xl border border-line text-center"
           >
             <div className="p-2">
-              <div className="shot shadow-[0_20px_56px_-16px_rgba(221,255,70,0.14)]">
+              <div className="shot shot-banner">
                 <Image
                   src="/recross/recross-header.png"
                   alt="Recross: everyone you meet, one scan away. The networking app for people who meet in person."
