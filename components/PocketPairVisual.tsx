@@ -1,40 +1,176 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
-import { FolderSimple, QrCode, UserPlus } from "@phosphor-icons/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  FolderSimple,
+  QrCode,
+  UserPlus,
+} from "@phosphor-icons/react";
 import { EASE_BASE } from "@/lib/motion";
+import { useMotionAllowed } from "@/lib/useMotionAllowed";
 
 /* ---------------------------------------------------------------------------
  * REAL PRODUCT ARTWORK
  *
- * The Recross app with its cards fanned out behind it, from public/recross.
- * The file is a tall poster: the frame below crops to the phone and leaves out
- * the poster's own headline, because the page hero already has one. To swap it,
- * drop a new file in public/recross, change the path, the dimensions and the
- * alt text, then check the object-position. Setting SCREENSHOT to null falls
- * back to the coded mock further down.
+ * Four live Recross app screens browsed manually with previous/next arrows
+ * and dots in the product hero. Setting SHOW_SCREENS to false falls back to
+ * the coded mock further down.
  * ------------------------------------------------------------------------- */
-const SCREENSHOT: string | null = "/recross/recross-everyone.png";
-const SCREENSHOT_WIDTH = 1620;
-const SCREENSHOT_HEIGHT = 2880;
-const SCREENSHOT_ALT =
-  "The Recross app open on its Instant Scanner, with cards fanned out behind it: a café meetup Pocket with eight contacts, Find Nearby Radar, privacy settings and an incoming scan from Alex";
+const SHOW_SCREENS = true;
+
+const HERO_SCREENS = [
+  {
+    id: "home",
+    label: "Home hub",
+    src: "/recross/recross-hero-home.jpg",
+    width: 797,
+    height: 1600,
+    alt: "Recross Home hub showing the December 2026 calendar, Find Nearby, and My Recross Code QR card",
+  },
+  {
+    id: "people",
+    label: "People",
+    src: "/recross/recross-hero-people.jpg",
+    width: 801,
+    height: 1600,
+    alt: "Recross People tab showing connections organized by where you met them with Pocket filters",
+  },
+  {
+    id: "pockets",
+    label: "Pockets",
+    src: "/recross/recross-hero-pockets.jpg",
+    width: 801,
+    height: 1600,
+    alt: "Recross Pockets tab grouping contacts into General and Testers event folders",
+  },
+  {
+    id: "chats",
+    label: "Chats",
+    src: "/recross/recross-hero-chats.jpg",
+    width: 997,
+    height: 2000,
+    alt: "Recross Chats tab showing recent conversations and connections you have not messaged yet",
+  },
+] as const;
+
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 28 : -28,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -28 : 28,
+    opacity: 0,
+  }),
+};
 
 /** The full-width PocketPair UI, for the product page hero. */
 export default function PocketPairVisual() {
-  if (SCREENSHOT) {
+  const [[index, direction], setSlide] = useState([0, 0]);
+  const motionAllowed = useMotionAllowed();
+
+  if (SHOW_SCREENS) {
+    const total = HERO_SCREENS.length;
+    const screen = HERO_SCREENS[index];
+
+    const goTo = (nextIndex: number) => {
+      const wrapped = (nextIndex + total) % total;
+      const dir =
+        nextIndex > index || (index === total - 1 && nextIndex === 0) ? 1 : -1;
+      setSlide([wrapped, dir]);
+    };
+
+    const step = (delta: number) => {
+      setSlide([(index + delta + total) % total, delta]);
+    };
+
     return (
-      <div className="mx-auto max-w-[720px] overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
-        <Image
-          src={SCREENSHOT}
-          alt={SCREENSHOT_ALT}
-          width={SCREENSHOT_WIDTH}
-          height={SCREENSHOT_HEIGHT}
-          priority
-          sizes="(max-width: 768px) 100vw, 720px"
-          className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_80%] md:aspect-[16/10] md:object-[50%_70%]"
-        />
+      <div
+        className="mx-auto flex w-full max-w-[460px] flex-col items-center"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Recross app screens"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
+      >
+        <div className="flex w-full items-center justify-center gap-3 sm:gap-5">
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous screen"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink transition-all duration-300 ease-base hover:border-line-strong hover:bg-surface-sunken active:scale-95"
+          >
+            <ArrowLeft size={18} weight="bold" aria-hidden="true" />
+          </button>
+
+          <div className="min-w-0 flex-1 max-w-[240px] overflow-hidden rounded-[28px] border border-white/15 bg-white shadow-[0_28px_64px_-12px_rgba(0,0,0,0.85)] sm:max-w-[295px]">
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={screen.id}
+                custom={direction}
+                variants={motionAllowed ? slideVariants : undefined}
+                initial={motionAllowed ? "enter" : false}
+                animate="center"
+                exit={motionAllowed ? "exit" : undefined}
+                transition={{ duration: 0.28, ease: EASE_BASE }}
+              >
+                <Image
+                  src={screen.src}
+                  alt={screen.alt}
+                  width={screen.width}
+                  height={screen.height}
+                  priority={index === 0}
+                  quality={95}
+                  sizes="(max-width: 640px) 270px, 320px"
+                  className="block h-auto w-full"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next screen"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink transition-all duration-300 ease-base hover:border-line-strong hover:bg-surface-sunken active:scale-95"
+          >
+            <ArrowRight size={18} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-5 flex items-center gap-4">
+          <span className="caption-4 text-ink-soft">{screen.label}</span>
+          <div className="flex items-center gap-2" role="tablist" aria-label="Choose a screen">
+            {HERO_SCREENS.map((item, idx) => {
+              const isSelected = idx === index;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Show ${item.label}`}
+                  onClick={() => goTo(idx)}
+                  className={`h-2.5 w-2.5 cursor-pointer rounded-full transition-[transform,background-color] duration-300 ease-base ${
+                    isSelected
+                      ? "scale-125 bg-accent"
+                      : "bg-line-strong hover:bg-ink-faint"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
       </div>
     );
   }

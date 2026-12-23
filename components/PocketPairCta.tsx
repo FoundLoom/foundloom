@@ -16,16 +16,20 @@ export default function PocketPairCta() {
         <Reveal>
           <div
             data-theme="black"
-            className="card overflow-hidden p-2 text-center"
+            className="group overflow-hidden rounded-3xl border border-line text-center"
           >
-            <Image
-              src="/recross/recross-header.png"
-              alt="Recross: everyone you meet, one scan away. The networking app for people who meet in person."
-              width={1600}
-              height={400}
-              sizes="(max-width: 1320px) 100vw, 1320px"
-              className="aspect-[3/1] w-full rounded-[8px_36px_8px_8px] object-cover md:aspect-[4/1]"
-            />
+            <div className="p-2">
+              <div className="shot shot-banner">
+                <Image
+                  src="/recross/recross-header.png"
+                  alt="Recross: everyone you meet, one scan away. The networking app for people who meet in person."
+                  width={1600}
+                  height={400}
+                  sizes="(max-width: 1320px) 100vw, 1320px"
+                  className="aspect-[16/5] w-full object-cover md:aspect-[4/1]"
+                />
+              </div>
+            </div>
             <div className="p-6 md:p-12">
               <h2 id="pocketpair-cta-heading" className="heading-4 text-ink">
                 {pocketpairCta.heading}
