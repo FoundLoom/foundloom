@@ -2,18 +2,27 @@ import Image from "next/image";
 import { benefits, folders } from "@/lib/content";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
+import Tilt from "./Tilt";
 
 /** The app's week view and Nearby Radar, cropped from the Scan & Connect poster. */
 function CalendarArt() {
   return (
-    <Image
-      src="/recross/recross-week.png"
-      alt="The Recross week calendar, with Find Nearby Radar below it to discover past connections in the room"
-      width={800}
-      height={520}
-      sizes="(max-width: 1024px) 90vw, 400px"
-      className="w-full rounded-xl"
-    />
+    <Tilt max={3} className="relative isolate">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-accent/15 opacity-60 blur-2xl transition-opacity duration-500 ease-base group-hover:opacity-100"
+      />
+      <div className="shot shot-stage">
+        <Image
+          src="/recross/recross-week.png"
+          alt="The Recross week calendar, with Find Nearby Radar below it to discover past connections in the room"
+          width={800}
+          height={520}
+          sizes="(max-width: 1024px) 90vw, 400px"
+          className="w-full"
+        />
+      </div>
+    </Tilt>
   );
 }
 
@@ -80,7 +89,7 @@ export default function Benefits() {
                 className={wide ? "md:col-span-2" : undefined}
               >
                 <article
-                  className={`h-full card border border-line bg-surface-sunken p-6 hover:-translate-y-1 md:p-8 ${
+                  className={`group h-full card border border-line bg-surface-sunken p-6 hover:-translate-y-1 md:p-8 ${
                     wide ? "grid items-center gap-8 md:grid-cols-2" : ""
                   }`}
                 >

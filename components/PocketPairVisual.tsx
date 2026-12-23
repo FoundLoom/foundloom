@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { FolderSimple, QrCode, UserPlus } from "@phosphor-icons/react";
 import { EASE_BASE } from "@/lib/motion";
+import Tilt from "./Tilt";
 
 /* ---------------------------------------------------------------------------
  * REAL PRODUCT ARTWORK
@@ -25,17 +26,23 @@ const SCREENSHOT_ALT =
 export default function PocketPairVisual() {
   if (SCREENSHOT) {
     return (
-      <div className="mx-auto max-w-[720px] overflow-hidden card-flat border border-line bg-card p-2 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
-        <Image
-          src={SCREENSHOT}
-          alt={SCREENSHOT_ALT}
-          width={SCREENSHOT_WIDTH}
-          height={SCREENSHOT_HEIGHT}
-          priority
-          sizes="(max-width: 768px) 100vw, 720px"
-          className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_80%] md:aspect-[16/10] md:object-[50%_70%]"
+      <Tilt max={3.5} className="group relative isolate mx-auto max-w-[540px]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-accent/15 opacity-75 blur-3xl transition-opacity duration-500 ease-base group-hover:opacity-100"
         />
-      </div>
+        <div className="shot shot-stage shot-hero">
+          <Image
+            src={SCREENSHOT}
+            alt={SCREENSHOT_ALT}
+            width={SCREENSHOT_WIDTH}
+            height={SCREENSHOT_HEIGHT}
+            priority
+            sizes="(max-width: 768px) 100vw, 540px"
+            className="aspect-square w-full object-cover object-[50%_100%]"
+          />
+        </div>
+      </Tilt>
     );
   }
 

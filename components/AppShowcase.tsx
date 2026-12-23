@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Check } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "./Reveal";
+import Tilt from "./Tilt";
 
 /**
  * Two cards, copy above and the app below. The two pictures are a pair, made
@@ -48,7 +49,7 @@ export default function AppShowcase() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {CARDS.map((card, i) => (
             <Reveal key={card.src} delay={i * 0.08}>
-              <article className="card-flat flex h-full flex-col overflow-hidden border border-line bg-surface-sunken">
+              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface-sunken transition-colors duration-300 ease-base hover:border-line-strong">
                 <div className="p-6 md:p-8">
                   <h3 className="heading-6 text-ink">{card.heading}</h3>
                   <ul className="mt-6 flex flex-col gap-3">
@@ -66,15 +67,23 @@ export default function AppShowcase() {
                   </ul>
                 </div>
                 {/* mt-auto keeps the two pictures level. */}
-                <div className="mt-auto px-2 pb-2">
-                  <Image
-                    src={card.src}
-                    alt={card.alt}
-                    width={1280}
-                    height={1000}
-                    sizes="(max-width: 768px) 92vw, 640px"
-                    className="w-full rounded-lg"
-                  />
+                <div className="mt-auto px-6 pb-6 md:px-8 md:pb-8">
+                  <Tilt max={3} className="relative isolate">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-accent/15 opacity-60 blur-3xl transition-opacity duration-500 ease-base group-hover:opacity-100"
+                    />
+                    <div className="shot shot-stage">
+                      <Image
+                        src={card.src}
+                        alt={card.alt}
+                        width={1280}
+                        height={1000}
+                        sizes="(max-width: 768px) 92vw, 640px"
+                        className="w-full"
+                      />
+                    </div>
+                  </Tilt>
                 </div>
               </article>
             </Reveal>
