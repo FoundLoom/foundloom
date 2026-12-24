@@ -4,15 +4,9 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { Check, QrCode, ShieldCheck } from "@phosphor-icons/react";
 import { EASE_BASE, EASE_ENTRY, viewportOnce } from "@/lib/motion";
-import { useMotionAllowed } from "@/lib/useMotionAllowed";
 import Reveal from "./Reveal";
 import Tilt from "./Tilt";
 
-/**
- * Two alternating feature panels: structured copy on one side and a recessed
- * phone stage on the other. Both screenshots are portrait app captures
- * locked to the same 1:2 frame so the two panels stay balanced.
- */
 const CARDS = [
   {
     icon: "scan",
@@ -23,9 +17,7 @@ const CARDS = [
       "No switching modes while the other person waits",
       "The event is attached to the connection as it saves",
     ],
-    src: "/recross/recross-app-code.jpg",
-    width: 785,
-    height: 1600,
+    src: "/recross/recross-phone-code.webp",
     alt: "The My Recross Code screen showing a networking profile card, QR code to scan and connect, and Copy and Share buttons",
   },
   {
@@ -37,164 +29,94 @@ const CARDS = [
       "Choose who can find you",
       "Privacy and discovery settings sit in your profile",
     ],
-    src: "/recross/recross-app-privacy.jpg",
-    width: 799,
-    height: 1600,
+    src: "/recross/recross-phone-privacy.webp",
     alt: "The Recross Privacy and discovery screen with toggles for Visible in Nearby, Share my email, Share my phone, and crash reports",
   },
 ] as const;
 
 export default function AppShowcase() {
-  const motionAllowed = useMotionAllowed();
-
   return (
     <section
-      className="border-t border-line px-4 py-20 md:py-24"
+      className="border-t border-line px-4 py-16 sm:px-6 md:py-24"
       aria-labelledby="showcase-heading"
     >
-      <div className="mx-auto max-w-[1320px]">
-        <Reveal>
+      <div className="mx-auto max-w-[1060px]">
+        <Reveal className="text-center">
           <p className="eyebrow">Inside the app</p>
-          <h2 id="showcase-heading" className="heading-3 mt-6 max-w-[680px]">
+          <h2 id="showcase-heading" className="heading-2 mx-auto mt-5 max-w-[680px] text-ink">
             Quick to scan, and private by design
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 xl:grid-cols-2">
-          {CARDS.map((card, i) => {
-            const flipped = i % 2 === 1;
-            return (
-              <Reveal key={card.src} delay={i * 0.08}>
-                <article
-                  className={`group grid h-full items-stretch gap-2 overflow-hidden rounded-3xl border border-line bg-surface-sunken p-2 transition-colors duration-300 ease-base hover:border-line-strong xl:grid-cols-[1fr_304px] ${
-                    flipped
-                      ? "md:grid-cols-[340px_1fr]"
-                      : "md:grid-cols-[1fr_340px]"
-                  }`}
-                >
-                  <div
-                    className={`flex flex-col justify-center p-4 sm:p-6 xl:p-6 ${
-                      flipped ? "md:order-2 xl:order-1" : ""
-                    }`}
-                  >
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {CARDS.map((card, i) => (
+            <Reveal key={card.src} delay={i * 0.08} className="flex">
+              <article className="group flex w-full flex-1 flex-col rounded-2xl border border-black/10 bg-surface-sunken p-6 transition-colors duration-300 ease-base hover:border-black/25 sm:p-8">
+                {/* Full Android phone render centered inside a full-width mint stage */}
+                <div className="relative flex items-center justify-center rounded-xl border border-black/5 bg-[#e3f4eb] px-4 py-6">
+                  <Tilt max={2.5} className="w-full max-w-[250px]">
                     <motion.div
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={viewportOnce}
-                      transition={{ duration: 0.5, ease: EASE_ENTRY }}
-                      className="flex items-center gap-3"
-                    >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-accent transition-transform duration-500 ease-base group-hover:scale-105 group-hover:-rotate-3">
-                        {card.icon === "scan" ? (
-                          <QrCode size={20} weight="bold" aria-hidden="true" />
-                        ) : (
-                          <ShieldCheck
-                            size={20}
-                            weight="bold"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </span>
-                      <span className="caption-4 rounded-lg border border-line bg-card px-3 py-1 text-ink-soft">
-                        {card.badge}
-                      </span>
-                    </motion.div>
-
-                    <motion.h3
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={viewportOnce}
-                      transition={{
-                        duration: 0.55,
-                        ease: EASE_ENTRY,
-                        delay: 0.06,
-                      }}
-                      className="heading-5 mt-5 text-ink"
+                      transition={{ duration: 0.6, ease: EASE_BASE, delay: 0.1 }}
+                      className="overflow-hidden shadow-[0_22px_48px_-12px_rgba(14,42,28,0.28)] transition-transform duration-500 ease-base group-hover:-translate-y-1"
+                      style={{ borderRadius: "13.9% / 6.7%" }}
                     >
-                      {card.heading}
-                    </motion.h3>
+                      <Image
+                        src={card.src}
+                        alt={card.alt}
+                        width={600}
+                        height={1241}
+                        unoptimized
+                        className="block h-auto w-full"
+                      />
+                    </motion.div>
+                  </Tilt>
+                </div>
 
-                    <ul className="mt-6 flex w-full flex-col gap-2.5">
-                      {card.points.map((point, idx) => (
-                        <motion.li
-                          key={point}
-                          initial={{ opacity: 0, y: 16 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={viewportOnce}
-                          transition={{
-                            duration: 0.5,
-                            ease: EASE_BASE,
-                            delay: 0.12 + idx * 0.07,
-                          }}
-                          className="group/item flex items-start gap-3 rounded-xl border border-line bg-card px-3.5 py-3 transition-transform duration-300 ease-base hover:translate-x-1 hover:border-line-strong"
-                        >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent transition-transform duration-300 ease-base group-hover/item:scale-110">
-                            <Check
-                              size={12}
-                              weight="bold"
-                              aria-hidden="true"
-                            />
-                          </span>
-                          <span className="body-6 text-ink-soft">{point}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
+                <div className="mt-6 flex flex-1 flex-col">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                      {card.icon === "scan" ? (
+                        <QrCode size={16} weight="bold" aria-hidden="true" />
+                      ) : (
+                        <ShieldCheck size={16} weight="bold" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="caption-4 text-ink-soft">{card.badge}</span>
                   </div>
 
-                  {/* Outer card is rounded-3xl (24px) with p-2 (8px), so the
-                      inner stage lands on rounded-2xl (16px). */}
-                  <div
-                    className={`relative isolate flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-card p-3 ${
-                      flipped ? "md:order-1 xl:order-2" : ""
-                    }`}
+                  <motion.h3
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={viewportOnce}
+                    transition={{ duration: 0.45, ease: EASE_ENTRY }}
+                    className="title-1 mt-4 text-ink"
                   >
-                    <Tilt max={2.5} className="w-full max-w-[300px] xl:max-w-none">
-                      <motion.div
-                        initial={{ opacity: 0, y: 36 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={viewportOnce}
-                        transition={{
-                          duration: 0.75,
-                          ease: EASE_BASE,
-                          delay: 0.16,
-                        }}
+                    {card.heading}
+                  </motion.h3>
+
+                  <ul className="mt-auto flex flex-col gap-2 pt-5">
+                    {card.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 rounded-xl border border-black/10 bg-card px-3.5 py-2.5"
                       >
-                        <div className="transition-transform duration-500 ease-base group-hover:-translate-y-1.5">
-                          <motion.div
-                            animate={
-                              motionAllowed ? { y: [0, -5, 0] } : undefined
-                            }
-                            transition={
-                              motionAllowed
-                                ? {
-                                    duration: 5,
-                                    repeat: Infinity,
-                                    repeatType: "mirror",
-                                    ease: EASE_BASE,
-                                    delay: i * 0.9,
-                                  }
-                                : undefined
-                            }
-                            className="overflow-hidden rounded-[24px] border border-white/15 bg-white shadow-[0_24px_56px_-12px_rgba(0,0,0,0.7)]"
-                          >
-                            <Image
-                              src={card.src}
-                              alt={card.alt}
-                              width={card.width}
-                              height={card.height}
-                              quality={95}
-                              sizes="(max-width: 768px) 85vw, 340px"
-                              className="block h-auto w-full"
-                            />
-                          </motion.div>
-                        </div>
-                      </motion.div>
-                    </Tilt>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                        <Check
+                          size={14}
+                          weight="bold"
+                          className="mt-1 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="body-6 text-ink-soft">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

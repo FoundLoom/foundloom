@@ -5,18 +5,18 @@ import Reveal from "./Reveal";
 export default function Problem() {
   return (
     <section
-      className="px-4 py-20 md:py-24"
+      className="border-t border-line px-4 py-16 sm:px-6 md:py-24"
       aria-labelledby="problem-heading"
     >
-      <div className="mx-auto max-w-[1320px]">
-        <Reveal>
+      <div className="mx-auto max-w-[1060px]">
+        <Reveal className="text-center">
           <p className="eyebrow">
             {problem.eyebrow}
           </p>
-          <h2 id="problem-heading" className="heading-3 mt-6 max-w-[680px]">
+          <h2 id="problem-heading" className="heading-2 mx-auto mt-5 max-w-[680px] text-ink">
             {problem.heading}
           </h2>
-          <p className="body-3 mt-6 max-w-[680px] text-ink-soft">
+          <p className="body-3 mx-auto mt-4 max-w-[620px] text-ink-soft">
             {problem.body}
           </p>
         </Reveal>
@@ -25,12 +25,12 @@ export default function Problem() {
           {[problem.before, problem.after].map((column, index) => {
             const isAfter = index === 1;
             return (
-              <Reveal key={column.title} delay={index * 0.08}>
+              <Reveal key={column.title} delay={index * 0.08} className="flex">
                 {/* Card at 16px radius with 8px padding: rows inside resolve
                     to 8px by the nested radius formula. Borders run all the
                     way around, never one side. */}
                 <div
-                  className={`h-full card border p-2 ${
+                  className={`w-full flex-1 card border p-2 ${
                     isAfter
                       ? "border-accent/30 bg-accent-soft"
                       : "border-line bg-surface-sunken"

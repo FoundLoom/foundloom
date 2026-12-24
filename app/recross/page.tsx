@@ -19,6 +19,8 @@ const trail = [
   { name: "Recross", path: routes.pocketpair },
 ];
 
+/* Same page frame as every other route: each top-level section is a rounded
+   card on the site's dark page, alternating with the light cards. */
 export default function RecrossPage() {
   const product = {
     "@type": "SoftwareApplication",
@@ -42,11 +44,10 @@ export default function RecrossPage() {
       />
 
       <RecrossHero breadcrumbs={<Breadcrumbs trail={trail} />} />
-
-      <Problem />
       <Benefits />
       <HowItWorks />
       <AppShowcase />
+      <Problem />
       <EventFolders />
       <Faq only="Recross" />
       <PocketPairCta />

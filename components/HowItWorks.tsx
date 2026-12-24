@@ -51,10 +51,17 @@ export default function HowItWorks() {
   const total = howItWorks.steps.length;
 
   return (
-    <section id="how-it-works" aria-labelledby="how-heading">
+    <section
+      id="how-it-works"
+      data-theme="light"
+      className="border-t border-black/10 px-4 py-16 sm:px-6 md:py-24"
+      aria-labelledby="how-heading"
+    >
       <div className="mx-auto max-w-[1320px]">
         <Reveal className="text-center">
-          <p className="eyebrow">{howItWorks.eyebrow}</p>
+          <p className="eyebrow !rounded-[0_16px_0_16px] !border-ink-soft !bg-transparent !px-4 !py-1.5 !text-base !font-normal !normal-case !tracking-[-0.03em] !text-ink">
+            {howItWorks.eyebrow}
+          </p>
           <h2 id="how-heading" className="heading-3 mx-auto mt-6 max-w-[680px]">
             {howItWorks.heading}
           </h2>

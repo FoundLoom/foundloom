@@ -6,28 +6,28 @@ import Reveal from "./Reveal";
 export default function EventFolders() {
   return (
     <section
-      className="border-t border-line px-4 py-20 md:py-24"
+      className="border-t border-line px-4 py-16 sm:px-6 md:py-24"
       aria-labelledby="folders-heading"
     >
-      <div className="mx-auto max-w-[1320px]">
-        <Reveal>
+      <div className="mx-auto max-w-[1060px]">
+        <Reveal className="text-center">
           <p className="eyebrow">
             {folders.eyebrow}
           </p>
-          <h2 id="folders-heading" className="heading-3 mt-6 max-w-[680px]">
+          <h2 id="folders-heading" className="heading-2 mx-auto mt-5 max-w-[680px] text-ink">
             {folders.heading}
           </h2>
-          <p className="body-3 mt-6 max-w-[680px] text-ink-soft">
+          <p className="body-3 mx-auto mt-4 max-w-[600px] text-ink-soft">
             {folders.body}
           </p>
         </Reveal>
 
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {folders.events.map((event, i) => (
-            <Reveal as="li" key={event.name} delay={i * 0.06}>
+            <Reveal as="li" key={event.name} delay={i * 0.06} className="flex">
               {/* 16px outer radius, 8px padding, so inner rows land on 8px. */}
               <article
-                className={`h-full card border p-2 ${
+                className={`w-full flex-1 card border p-2 ${
                   event.accent
                     ? "border-accent/30 bg-accent-soft"
                     : "border-line bg-surface-sunken"
